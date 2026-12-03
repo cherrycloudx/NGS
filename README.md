@@ -118,20 +118,20 @@ cat results/counts/ERR458493_counts.txt.summary
 
 R code for DEGs using DESeq2
 
-# Install packages only if required
-# install.packages("BiocManager")
-# BiocManager::install("DESeq2")
+* Install packages only if required
+* install.packages("BiocManager")
+* BiocManager::install("DESeq2")
 
 library(DESeq2)
 
-# Import raw count matrix
+* Import raw count matrix
 countData <- read.csv(
   "gene_count_matrix.csv",
   row.names = 1,
   check.names = FALSE
 )
 
-# Sample metadata
+* Sample metadata
 colData <- data.frame(
   condition = factor(
     c("WT", "WT", "WT", "MUT", "MUT", "MUT")
@@ -139,29 +139,29 @@ colData <- data.frame(
   row.names = colnames(countData)
 )
 
-# Create DESeq2 dataset
+* Create DESeq2 dataset
 dds <- DESeqDataSetFromMatrix(
   countData = round(as.matrix(countData)),
   colData = colData,
   design = ~ condition
 )
 
-# Remove genes with very low counts
+* Remove genes with very low counts
 dds <- dds[rowSums(counts(dds)) >= 10, ]
 
-# Differential expression analysis
+* Differential expression analysis
 dds <- DESeq(dds)
 
-# Compare mutant against WT
+*Compare mutant against WT
 res <- results(
   dds,
   contrast = c("condition", "MUT", "WT")
 )
 
-# Sort results by adjusted p-value
+* Sort results by adjusted p-value
 res_ordered <- res[order(res$padj), ]
 
-# Save results
+* Save results
 write.csv(
   as.data.frame(res_ordered),
   "DESeq2_results.csv"
@@ -172,7 +172,7 @@ visualisation Heatmap of top variable genes
 
 library(pheatmap)
 
-# Variance stabilising transformation
+* Variance stabilising transformation
 vsd <- vst(dds, blind = FALSE)
 
 # Select top 30 variable genes
@@ -181,13 +181,13 @@ top_genes <- names(
   sort(gene_var, decreasing = TRUE)[1:30]
 )
 
-# Extract expression matrix
+* Extract expression matrix
 mat <- assay(vsd)[top_genes, ]
 
-# Scale expression across samples
+* Scale expression across samples
 mat_scaled <- t(scale(t(mat)))
 
-# Generate heatmap
+* Generate heatmap
 pheatmap(
   mat_scaled,
   cluster_rows = TRUE,
