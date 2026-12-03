@@ -175,7 +175,7 @@ library(pheatmap)
 * Variance stabilising transformation
 vsd <- vst(dds, blind = FALSE)
 
-# Select top 30 variable genes
+* Select top 30 variable genes
 gene_var <- rowVars(assay(vsd))
 top_genes <- names(
   sort(gene_var, decreasing = TRUE)[1:30]
