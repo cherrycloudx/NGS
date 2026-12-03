@@ -59,6 +59,11 @@ Download reference genome and annotation
 For RNA-seq, obtain:
 Reference genome FASTA (.fna or .fa)
 Gene annotation file (.gtf or .gff3)
+REF=~/Downloads/ncbi_dataset/ncbi_dataset/data/GCF_000146045.2/GCF_000146045.2_R64_genomic.fna
+GTF=~/Downloads/ncbi_dataset/ncbi_dataset/data/GCF_000146045.2/genomic.gtf
+
+Check files:
+ls -lh "$REF" "$GTF"
 
 indexing
 cd ~/NGS_Practical
